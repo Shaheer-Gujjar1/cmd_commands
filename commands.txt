@@ -1,0 +1,123 @@
+=====================================================================================
+          UBUNTU OS LAB - USER MANAGEMENT, ROOT ACCESS AND FILE PERMISSIONS          
+=====================================================================================
+
+USER MANAGEMENT, ROOT ACCESS AND FILE PERMISSIONS
++-------------------------------+----------------------------------------+
+| Command                       | Purpose                                |
++-------------------------------+----------------------------------------+
+| whoami                        | Display current username               |
+| id                            | Display user and group IDs             |
+| groups                        | Display user groups                    |
+| sudo whoami                   | Check administrator access             |
+| sudo adduser user1            | Create a new user                      |
+| id user1                      | Check user information                 |
+| getent passwd user1           | Display account information            |
+| su - user1                    | Switch to user1                        |
+| exit                          | Return to previous user                |
+| mkdir ~/new                   | Create a directory                     |
+| cd ~/new                      | Enter the directory                    |
+| touch my.txt                  | Create an empty file                   |
+| echo "Text" > my.txt          | Write or replace file content          |
+| echo "Text" >> my.txt         | Append content to a file               |
+| cat my.txt                    | Display file contents                  |
+| ls -l                         | Display file permissions and ownership |
+| ls -ld directory              | Display directory permissions          |
+| chmod 400 my.txt              | Owner read-only permission             |
+| chmod 600 my.txt              | Owner read and write permissions       |
+| chmod 644 my.txt              | Owner read/write, others read          |
+| chmod 700 my.txt              | Owner full permissions                 |
+| chmod 755 my.txt              | Owner full, others read/execute        |
+| chmod 754 my.txt              | Set permissions to 754                 |
+| sudo chmod o+x directory      | Add directory traversal for others     |
+| sudo chown user1:user1 my.txt | Change owner and group                 |
++-------------------------------+----------------------------------------+
+
+PERMISSION SYMBOLS
++--------+---------------+---------------------------------------+
+| Symbol | Permission    | Explanation                           |
++--------+---------------+---------------------------------------+
+| r      | Read          | View file contents                    |
+| w      | Write         | Modify file contents                  |
+| x      | Execute       | Execute a file / traverse a directory |
+| -      | No permission | Permission is not granted             |
+| u      | User          | File owner                            |
+| g      | Group         | Members of the file's group           |
+| o      | Others        | All other users                       |
+| a      | All           | User, group and others                |
+| +      | Add           | Add a permission                      |
+| -      | Remove        | Remove a permission                   |
+| =      | Assign        | Set exact permissions                 |
++--------+---------------+---------------------------------------+
+
+NUMERIC PERMISSION REFERENCE
++--------+--------+------------------------+
+| Number | Binary | Permission             |
++--------+--------+------------------------+
+| 0      | 000    | No permission          |
+| 1      | 001    | Execute                |
+| 2      | 010    | Write                  |
+| 3      | 011    | Write + Execute        |
+| 4      | 100    | Read                   |
+| 5      | 101    | Read + Execute         |
+| 6      | 110    | Read + Write           |
+| 7      | 111    | Read + Write + Execute |
++--------+--------+------------------------+
+
+COMMON THREE-DIGIT PERMISSION COMBINATIONS (Owner - Group - Others)
++------------+-------+-------+--------+---------------------------------------------+
+| Permission | Owner | Group | Others | Meaning                                     |
++------------+-------+-------+--------+---------------------------------------------+
+| 777        | rwx   | rwx   | rwx    | Everyone has full permissions               |
+| 755        | rwx   | r-x   | r-x    | Owner full; others read and execute         |
+| 754        | rwx   | r-x   | r--    | Owner full; group read/execute; others read |
+| 750        | rwx   | r-x   | ---    | Owner full; group read/execute              |
+| 700        | rwx   | ---   | ---    | Only owner has full permissions             |
+| 666        | rw-   | rw-   | rw-    | Everyone can read and write                 |
+| 644        | rw-   | r--   | r--    | Owner read/write; others read               |
+| 640        | rw-   | r--   | ---    | Owner read/write; group read                |
+| 600        | rw-   | ---   | ---    | Only owner can read and write               |
+| 444        | r--   | r--   | r--    | Everyone can only read                      |
+| 400        | r--   | ---   | ---    | Only owner can read                         |
+| 000        | ---   | ---   | ---    | No ordinary user permissions                |
++------------+-------+-------+--------+---------------------------------------------+
+
+DIRECTORY PERMISSION REFERENCE
++--------+--------------------------------------------+
+| Symbol | Meaning                                    |
++--------+--------------------------------------------+
+| r      | List directory contents                    |
+| w      | Create, delete or rename entries (needs x) |
+| x      | Enter or traverse a directory              |
+| rwx    | List, enter and modify entries             |
+| r-x    | List and enter, but not modify             |
+| --x    | Traverse when name is known, but not list  |
+| ---    | No directory access                        |
++--------+--------------------------------------------+
+
+BASIC DIRECTORY AND SYSTEM COMMANDS
++----------+-----------------------------------+
+| Command  | Purpose                           |
++----------+-----------------------------------+
+| pwd      | Display current directory         |
+| ls       | List files and directories        |
+| ls -l    | Display detailed file information |
+| ls -a    | Display hidden files              |
+| cd       | Change directory                  |
+| cd ..    | Move to parent directory          |
+| cd ~     | Return to home directory          |
+| mkdir    | Create directory                  |
+| touch    | Create an empty file              |
+| cat      | Display file contents             |
+| cp       | Copy files                        |
+| mv       | Move or rename files              |
+| rm       | Delete files                      |
+| rmdir    | Remove an empty directory         |
+| clear    | Clear terminal screen             |
+| whoami   | Display current username          |
+| date     | Display date and time             |
+| uname -a | Display system information        |
+| df -h    | Check disk space                  |
+| free -h  | Check memory usage                |
+| ip a     | Display network information       |
++----------+-----------------------------------+
